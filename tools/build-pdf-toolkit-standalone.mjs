@@ -32,7 +32,11 @@ function replaceOnce(source, search, replacement, label) {
 const ONLINE_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'none'">`;
 // 単一ファイル版はインラインスクリプトとdata:モジュールが必須のためオンライン版よりCSPが緩い。
 // 外部への通信は引き続き一切許可しない（connect-srcはdefault-src 'none'に落ちる）。
-const STANDALONE_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'none'">`;
+// 'wasm-unsafe-eval' はWebAssemblyのコンパイルだけを許可する（JavaScriptのeval等は引き続き禁止）。
+// pdf.jsは白黒スキャン（CCITT・JBIG2）とJPEG 2000の画像をWebAssemblyで復号する。単一ファイル版のワーカーは
+// blob: URLから起動するためこのページのCSPを引き継ぎ、これが無いと該当する画像が白紙になっていた。
+// オンライン版のワーカーは自身のURLから読み込まれ、このページのCSPを受けないので変更不要。
+const STANDALONE_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' data: blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'none'">`;
 
 const GENERATED_NOTICE = `<!--
   This is the generated single-file (standalone) build of PDF Toolkit. Do not edit by hand.
@@ -124,8 +128,8 @@ class __StandaloneBinaryDataFactory {
 function patchAppJs(appJs) {
   let patched = replaceOnce(
     appJs,
-    "import { PDFDocument, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n",
-    "import { PDFDocument, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n" + buildPrelude(),
+    "import { PDFDocument, PDFDict, PDFName, PDFNumber, PDFStream, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n",
+    "import { PDFDocument, PDFDict, PDFName, PDFNumber, PDFStream, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n" + buildPrelude(),
     'the pdf-lib import line',
   );
   patched = replaceOnce(
