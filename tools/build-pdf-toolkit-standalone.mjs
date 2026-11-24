@@ -124,8 +124,8 @@ class __StandaloneBinaryDataFactory {
 function patchAppJs(appJs) {
   let patched = replaceOnce(
     appJs,
-    "import { PDFDocument, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n",
-    "import { PDFDocument, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n" + buildPrelude(),
+    "import { PDFDocument, PDFDict, PDFName, PDFNumber, PDFStream, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n",
+    "import { PDFDocument, PDFDict, PDFName, PDFNumber, PDFStream, degrees } from './vendor/pdf-lib/pdf-lib.esm.min.js';\n" + buildPrelude(),
     'the pdf-lib import line',
   );
   patched = replaceOnce(
