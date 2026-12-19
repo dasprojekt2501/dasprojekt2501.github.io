@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #faf8f5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+header {
+    margin-bottom: 60px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 30px;
+}
+
+body.dark-mode header {
+    border-bottom-color: #333;
+}
+
+h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.1em;
+}
+
+body.dark-mode .subtitle {
+    color: #999;
+}
+
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+nav a {
+    color: #0066cc;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 0.95em;
+}
+
+body.dark-mode nav a {
+    color: #4a9eff;
+}
+
+nav a:hover,
+.back-link a:hover,
+.essay-content a:hover,
+.toc-list a:hover {
+    text-decoration: underline;
+}
+
+.language-toggle {
+    display: flex;
+    gap: 10px;
+    margin-right: 15px;
+}
+
+.lang-btn {
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    line-height: 1;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.lang-btn:hover {
+    opacity: 0.8;
+}
+
+.lang-btn.active {
+    opacity: 1;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toc-toggle {
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    align-items: center;
+}
+
+body.dark-mode .toc-toggle {
+    border-color: #333;
+}
+
+.toc-toggle:hover {
+    background-color: #e8e4dd;
+}
+
+body.dark-mode .toc-toggle:hover {
+    background-color: #2a2a2a;
+}
+
+.hamburger-line {
+    width: 16px;
+    height: 2px;
+    background-color: #333;
+}
+
+body.dark-mode .hamburger-line {
+    background-color: #e0e0e0;
+}
+
+.theme-toggle {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    background-color: #e8e4dd;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    padding: 0;
+}
+
+body.dark-mode .theme-toggle {
+    background-color: #2a2a2a;
+}
+
+.toggle-circle {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: #333;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .toggle-circle {
+    transform: translateX(24px);
+    background-color: #faf8f5;
+}
+
+.toc-sidebar {
+    margin: 0 0 0 auto;
+    width: min(300px, 90vw);
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    padding: 24px 20px;
+    border: 0;
+    border-left: 1px solid #e0e0e0;
+    color: inherit;
+    background-color: #fff;
+    overscroll-behavior: contain;
+}
+
+body.dark-mode .toc-sidebar {
+    background-color: #0d0d0d;
+    border-left-color: #333;
+}
+
+.toc-sidebar::backdrop {
+    background: rgba(0, 0, 0, .3);
+}
+
+.toc-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.4em;
+    width: 36px;
+    height: 36px;
+}
+
+.toc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+body.dark-mode .toc-header {
+    border-bottom-color: #333;
+}
+
+.toc-list {
+    list-style: none;
+}
+
+.toc-list li {
+    margin-bottom: 10px;
+}
+
+.toc-list a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9em;
+    display: block;
+    padding: 5px 0;
+}
+
+body.dark-mode .toc-list a {
+    color: #999;
+}
+
+.essay-header {
+    margin-bottom: 40px;
+}
+
+.essay-title {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.essay-kicker {
+    color: #666;
+    font-size: 1.05em;
+    margin-bottom: 14px;
+}
+
+body.dark-mode .essay-kicker {
+    color: #aaa;
+}
+
+.essay-meta {
+    color: #737373;
+    font-size: 0.95em;
+}
+
+.essay-content {
+    overflow-wrap: anywhere;
+    font-size: 1.05em;
+    line-height: 1.8;
+}
+
+.essay-content p {
+    margin-bottom: 20px;
+}
+
+.essay-content h2 {
+    scroll-margin-top: 24px;
+    font-size: 1.5em;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.essay-content h3 {
+    font-size: 1.2em;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.essay-content .references {
+    margin-left: 24px;
+    font-size: 0.92em;
+    margin-bottom: 20px;
+}
+
+.essay-content .references li {
+    margin-bottom: 16px;
+}
+
+.essay-content a,
+.back-link a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+body.dark-mode .essay-content a,
+body.dark-mode .back-link a {
+    color: #4a9eff;
+}
+
+.back-link {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0;
+}
+
+body.dark-mode .back-link {
+    border-top-color: #333;
+}
+
+footer {
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0;
+    color: #999;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+body.dark-mode footer {
+    border-top-color: #333;
+}
+
+body.dark-mode .essay-meta {
+    color: #aaa;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 36px 16px;
+    }
+
+    .essay-title {
+        font-size: 1.85em;
+    }
+
+    .essay-content {
+        font-size: 1em;
+    }
+}

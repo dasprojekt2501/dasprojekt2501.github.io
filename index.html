@@ -290,6 +290,14 @@
         </header>
 
         <main class="essays">
+            <article class="essay-item" id="godardThirdPlaceItem" lang="en">
+                <h2 class="essay-title">
+                    <a href="essays/godard-third-place-en.html" id="godardThirdPlaceLink">Godard and — An Essay on the Third Place</a>
+                </h2>
+                <div class="essay-date" id="godardThirdPlaceDate">December 18, 2026</div>
+                <p class="essay-excerpt" id="godardThirdPlaceExcerpt">Why do I find my deepest rest in the films that unsettle me most? On returning to Jean-Luc Godard, and on a small word that holds a life together.</p>
+            </article>
+
             <article class="essay-item" id="aiCivilityEssayItem" lang="en">
                 <h2 class="essay-title">
                     <a href="essays/ai-wo-nonosiru-ningen-wa-itsu-ai-ni-atama-wo-sageru-no-ka-en.html" id="aiCivilityEssayLink">When Will Humans Bow to AI?</a>
@@ -395,6 +403,10 @@
         const translations = {
             ja: {
                 subtitle: 'Essays and Notes',
+                godardThirdPlaceTitle: 'ゴダールと――第三の場所をめぐる試論',
+                godardThirdPlaceHref: 'essays/godard-third-place.html',
+                godardThirdPlaceDate: '2026年12月18日',
+                godardThirdPlaceExcerpt: '疲れたときにゴダールへ戻ると、なぜ自分を見失わずに済むのか。精神分析・哲学・映画理論を往復しながら、ゴダールという「第三の場所」の正体を考える。',
                 aiCivilityEssayTitle: 'AIを罵る人間は、いつAIに頭を下げるのか',
                 aiCivilityEssayHref: 'essays/ai-wo-nonosiru-ningen-wa-itsu-ai-ni-atama-wo-sageru-no-ka.html',
                 aiCivilityEssayExcerpt: 'AIへの接し方は、相手の力によって変わるのか。礼儀の配分、AIを介した評価、監視と主体形成の関係を考察する。',
@@ -432,6 +444,10 @@
             },
             en: {
                 subtitle: 'Essays and Notes',
+                godardThirdPlaceTitle: 'Godard and — An Essay on the Third Place',
+                godardThirdPlaceHref: 'essays/godard-third-place-en.html',
+                godardThirdPlaceDate: 'December 18, 2026',
+                godardThirdPlaceExcerpt: 'Why do I find my deepest rest in the films that unsettle me most? On returning to Jean-Luc Godard, and on a small word that holds a life together.',
                 aiCivilityEssayTitle: 'When Will Humans Bow to AI?',
                 aiCivilityEssayHref: 'essays/ai-wo-nonosiru-ningen-wa-itsu-ai-ni-atama-wo-sageru-no-ka-en.html',
                 aiCivilityEssayExcerpt: 'How does power shape civility toward AI? An essay on self-presentation, institutional assessment, surveillance, and the formation of subjects.',
@@ -475,6 +491,11 @@
 
             document.documentElement.lang = selectedLanguage;
             document.getElementById('pageSubtitle').textContent = content.subtitle;
+            document.getElementById('godardThirdPlaceItem').lang = selectedLanguage;
+            document.getElementById('godardThirdPlaceLink').textContent = content.godardThirdPlaceTitle;
+            document.getElementById('godardThirdPlaceLink').href = content.godardThirdPlaceHref;
+            document.getElementById('godardThirdPlaceDate').textContent = content.godardThirdPlaceDate;
+            document.getElementById('godardThirdPlaceExcerpt').textContent = content.godardThirdPlaceExcerpt;
             document.getElementById('aiCivilityEssayDate').textContent = content.aiCivilityEssayDate;
             document.getElementById('aiCivilityEssayItem').lang = selectedLanguage;
             document.getElementById('aiCivilityEssayLink').textContent = content.aiCivilityEssayTitle;
