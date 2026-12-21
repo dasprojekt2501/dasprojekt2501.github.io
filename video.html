@@ -131,6 +131,15 @@
         </header>
 
         <main>
+            <article class="video-item" aria-labelledby="richterTitle">
+                <h2 class="video-title" id="richterTitle" lang="en">STUDY FOR RICHTER</h2>
+                <p class="video-description" id="richterDescription">Inspired by Moving Picture (946-3) Reich/Richter, seen at Sogetsu Hall.</p>
+                <div class="video-frame">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/nQ-4X4G16jA?rel=0&amp;playsinline=1" title="STUDY FOR RICHTER" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="video-link"><a href="https://www.youtube.com/watch?v=nQ-4X4G16jA" target="_blank" rel="noopener noreferrer" id="richterYoutubeLink">Watch on YouTube ↗</a></p>
+            </article>
+
             <article class="video-item" aria-labelledby="miyakojimaTitle">
                 <h2 class="video-title" id="miyakojimaTitle" lang="en">STUDY FOR SLIT SCAN (MIYAKOJIMA)</h2>
                 <p class="video-description" id="miyakojimaDescription">Drone footage of Miyakojima, transformed through slit-scan processing.</p>
@@ -172,12 +181,14 @@
 
         const translations = {
             ja: {
+                richterDescription: '草月ホールで見たMoving Picture (946-3) Reich/Richterにインスパイアされました',
                 description: '宮古島をドローンで空撮した映像に、Slit Scan処理を施しました。',
                 bridgeDescription: 'レインボーブリッジから見た東京の夜景に、Slit Scan処理を施しました。',
                 youtube: 'YouTubeで見る ↗',
                 comingSoon: '次の映像作品を準備中です。'
             },
             en: {
+                richterDescription: 'Inspired by Moving Picture (946-3) Reich/Richter, seen at Sogetsu Hall.',
                 description: 'Drone footage of Miyakojima, transformed through slit-scan processing.',
                 bridgeDescription: 'Tokyo at night, seen from Rainbow Bridge and transformed through slit-scan processing.',
                 youtube: 'Watch on YouTube ↗',
@@ -189,6 +200,8 @@
             const selectedLanguage = Object.hasOwn(translations, language) ? language : 'en';
             const content = translations[selectedLanguage];
             document.documentElement.lang = selectedLanguage;
+            document.getElementById('richterDescription').textContent = content.richterDescription;
+            document.getElementById('richterYoutubeLink').textContent = content.youtube;
             document.getElementById('miyakojimaDescription').textContent = content.description;
             document.getElementById('bridgeDescription').textContent = content.bridgeDescription;
             document.getElementById('youtubeLink').textContent = content.youtube;
